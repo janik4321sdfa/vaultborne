@@ -1,0 +1,9 @@
+media/check_*.jpg
+media/*_s.jpg
+media/cover_bg_clean.png
+media/*.py
+build_crazygames/
+build_playgama/
+build_standalone/
+dist/
+__pycache__/

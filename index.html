@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Vaultborne — Idle Loot RPG</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><path d='M12 26h40v26H12z' fill='%2392400e' stroke='%23fbbf24' stroke-width='4'/><path d='M12 26c0-10 8-16 20-16s20 6 20 16H12z' fill='%23f59e0b' stroke='%23fde68a' stroke-width='4'/><rect x='27' y='24' width='10' height='12' rx='3' fill='%23fde047'/></svg>" />
+  <script async src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-hud">
+      <div class="hud-brand">
+        <span class="brand-title">VAULTBORNE</span>
+        <div class="level-pill">
+          <span id="stat-level">LV 1</span>
+          <div class="xp-track"><div id="stat-xp-bar" class="xp-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="res-strip">
+        <span class="res-pill power" title="Hero Power"><svg class="hud-ico" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#38bdf8"/></svg> <b id="stat-power">0</b></span>
+        <span class="res-pill gold" title="Gold"><svg class="hud-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#fde047"/></svg> <b id="stat-gold">0</b></span>
+        <span class="res-pill gems" title="Gems"><svg class="hud-ico" viewBox="0 0 24 24"><polygon points="12,2 21,9 12,22 3,9" fill="#c084fc" stroke="#f3e8ff" stroke-width="1.5"/></svg> <b id="stat-gems">0</b></span>
+        <span class="res-pill keys" title="Vault Keys"><svg class="hud-ico" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5" fill="none" stroke="#34d399" stroke-width="2.5"/><path d="M13 12h8v3M18 12v3" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg> <b id="stat-keys">0</b></span>
+      </div>
+
+      <div class="hud-actions">
+        <button id="btn-daily" class="btn btn-sm btn-muted">Daily</button>
+        <button id="btn-mute" class="btn btn-sm btn-muted">SFX ON</button>
+      </div>
+    </header>
+
+    <section class="arena-wrap">
+      <canvas id="arena-canvas"></canvas>
+      <div class="arena-overlay">
+        <div id="arena-stage" class="stage-badge">Sunlit Ruins · Stage 1-1</div>
+        <div class="arena-right-btns">
+          <button id="btn-challenge-boss" class="btn btn-sm btn-danger" style="display:none">⚔️ Challenge Boss</button>
+          <button id="btn-frenzy" class="btn btn-sm btn-gold">2x FRENZY (Ad)</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-deck">
+      <div class="deck-bar">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="vault">Vault & Gear</button>
+          <button class="tab-btn" data-tab="talents">Talents</button>
+          <button class="tab-btn" data-tab="spirits">Spirits</button>
+          <button id="tab-quests" class="tab-btn" data-tab="quests">Quests</button>
+        </div>
+        <div id="stats-strip" class="stats-strip"></div>
+      </div>
+
+      <div id="vault-pane" class="vault-pane">
+        <div id="gear-grid" class="gear-grid"></div>
+
+        <div class="chest-center">
+          <button id="btn-open-chest" class="chest-open-btn">
+            <div id="chest-art"></div>
+            <div class="chest-btn-label">OPEN CHEST</div>
+            <div id="chest-key-badge" class="chest-key-badge">32 Keys</div>
+          </button>
+          <div class="auto-row">
+            <button id="btn-auto-open" class="btn btn-sm btn-muted">AUTO OPEN</button>
+            <select id="auto-rarity-select" class="auto-select" title="Auto-open stops on upgrade of this rarity or higher">
+              <option value="1">Stop: Uncommon+</option>
+              <option value="2" selected>Stop: Rare+</option>
+              <option value="3">Stop: Epic+</option>
+              <option value="4">Stop: Legendary+</option>
+            </select>
+          </div>
+          <div id="vault-upgrade-box" class="vault-upgrade-box"></div>
+        </div>
+
+        <div class="right-col">
+          <div id="compare-card" class="compare-card empty"></div>
+          <div id="key-refill-bar" class="key-refill-bar"></div>
+        </div>
+      </div>
+
+      <div id="subtab-content" class="subtab-content" style="display:none"></div>
+    </section>
+  </div>
+
+  <div id="modal-backdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal</h3>
+        <button id="modal-close-x" class="modal-x">✕</button>
+      </div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
