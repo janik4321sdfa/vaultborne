@@ -233,7 +233,7 @@ export class VaultborneGame {
     this.offlineReport = null;
     this.dirty = true;
     sound.playLevelUp();
-    this.emit('toast', doubled ? '2x Offline Loot Claimed!' : 'Offline Loot Claimed!');
+    this.emit('toast', doubled ? 'Collected 2x!' : 'Collected!');
   }
 
   isFrenzyActive() {
@@ -249,7 +249,7 @@ export class VaultborneGame {
     this.frenzyUntil = base + seconds * 1000;
     this.dirty = true;
     sound.playLevelUp();
-    this.emit('toast', 'Vault Frenzy Active: 2x Speed & 2x Gold!');
+    this.emit('toast', '2x speed and 2x gold!');
   }
 
   xpForNextLevel() {
@@ -372,7 +372,7 @@ export class VaultborneGame {
     this._recalcHeroMax(true);
     this._spawnEnemy();
     this.dirty = true;
-    this.emit('toast', `Challenging Stage ${this.stage} Boss!`);
+    this.emit('toast', 'Boss fight!');
   }
 
   rollRarity() {
@@ -578,7 +578,7 @@ export class VaultborneGame {
     this.vaultLevel = Math.min(VAULT_LEVELS.length, this.vaultLevel + 1);
     sound.playLevelUp();
     this.dirty = true;
-    this.emit('toast', `Vault Upgraded to Level ${this.vaultLevel}!`);
+    this.emit('toast', `Chest level ${this.vaultLevel}!`);
     return true;
   }
 
@@ -610,7 +610,7 @@ export class VaultborneGame {
     this.keys += 20;
     sound.playUpgrade();
     this.dirty = true;
-    this.emit('toast', '+20 Vault Keys Purchased!');
+    this.emit('toast', '+20 keys!');
     return true;
   }
 
@@ -637,7 +637,7 @@ export class VaultborneGame {
     this.keys += amount;
     sound.playLevelUp();
     this.dirty = true;
-    this.emit('toast', `+${amount} Vault Keys Added!`);
+    this.emit('toast', `+${amount} keys!`);
     return amount;
   }
 
@@ -664,7 +664,7 @@ export class VaultborneGame {
     this.lastDailyDate = this.getTodayStr();
     sound.playLevelUp();
     this.dirty = true;
-    this.emit('toast', `Day ${reward.day} Reward: ${reward.label}!`);
+    this.emit('toast', `Day ${reward.day} gift: +${reward.keys} keys!`);
     return reward;
   }
 
@@ -692,7 +692,7 @@ export class VaultborneGame {
     this.questTier[qId] = p.tier + 1;
     sound.playLevelUp();
     this.dirty = true;
-    this.emit('toast', `Quest Complete: +${keys} Keys & +${gems} Gems!`);
+    this.emit('toast', `Quest done! +${keys} keys`);
     return true;
   }
 
@@ -732,7 +732,7 @@ export class VaultborneGame {
     this.floaters.push({
       x: 0.69 + (Math.random() - 0.5) * 0.07,
       y: 0.44 + (Math.random() - 0.5) * 0.06,
-      text: (isCrit ? 'CRIT ' : '') + dmg.toLocaleString('en-US'),
+      text: (isCrit ? 'BIG! ' : '') + dmg.toLocaleString('en-US'),
       color: isCrit ? '#fbbf24' : (source === 'spirit' ? '#7dd3fc' : '#ffffff'),
       life: 0.85,
       maxLife: 0.85,
@@ -810,7 +810,7 @@ export class VaultborneGame {
       this.vaultLevel = Math.min(VAULT_LEVELS.length, this.vaultLevel + 1);
       sound.playLevelUp();
       this.dirty = true;
-      this.emit('toast', `Vault Upgraded to Level ${this.vaultLevel}!`);
+      this.emit('toast', `Chest level ${this.vaultLevel}!`);
     }
 
     // Passive key drip (1 free key every 12s so idle never hard-locks)

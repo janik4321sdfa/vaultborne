@@ -3,99 +3,126 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Vaultborne — Idle Loot RPG</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%230f172a'/><path d='M12 26h40v26H12z' fill='%2392400e' stroke='%23fbbf24' stroke-width='4'/><path d='M12 26c0-10 8-16 20-16s20 6 20 16H12z' fill='%23f59e0b' stroke='%23fde68a' stroke-width='4'/><rect x='27' y='24' width='10' height='12' rx='3' fill='%23fde047'/></svg>" />
+  <title>Vaultborne: Idle Loot RPG</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232a2152'/><path d='M12 28h40v24H12z' fill='%23b4561f' stroke='%231b1236' stroke-width='4'/><path d='M12 28c0-10 8-16 20-16s20 6 20 16H12z' fill='%23e07a2c' stroke='%231b1236' stroke-width='4'/><rect x='27' y='25' width='10' height='12' rx='3' fill='%23ffd23f' stroke='%231b1236' stroke-width='3'/></svg>" />
+  <link rel="preload" href="fonts/fredoka-latin.woff2" as="font" type="font/woff2" crossorigin />
   <script async src="https://sdk.crazygames.com/crazygames-sdk-v3.js"></script>
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="top-hud">
-      <div class="hud-brand">
-        <span class="brand-title">VAULTBORNE</span>
-        <div class="level-pill">
-          <span id="stat-level">LV 1</span>
+  <div class="app">
+    <header class="hud">
+      <div class="hud-left">
+        <div class="lvl-badge" title="Hero level"><span id="stat-level">1</span></div>
+        <div class="xp-wrap">
+          <div class="xp-label">Level up</div>
           <div class="xp-track"><div id="stat-xp-bar" class="xp-fill"></div></div>
         </div>
       </div>
 
-      <div class="res-strip">
-        <span class="res-pill power" title="Hero Power"><svg class="hud-ico" viewBox="0 0 24 24"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z" fill="#38bdf8"/></svg> <b id="stat-power">0</b></span>
-        <span class="res-pill gold" title="Gold"><svg class="hud-ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/><circle cx="12" cy="12" r="4.5" fill="#fde047"/></svg> <b id="stat-gold">0</b></span>
-        <span class="res-pill gems" title="Gems"><svg class="hud-ico" viewBox="0 0 24 24"><polygon points="12,2 21,9 12,22 3,9" fill="#c084fc" stroke="#f3e8ff" stroke-width="1.5"/></svg> <b id="stat-gems">0</b></span>
-        <span class="res-pill keys" title="Vault Keys"><svg class="hud-ico" viewBox="0 0 24 24"><circle cx="8" cy="12" r="5" fill="none" stroke="#34d399" stroke-width="2.5"/><path d="M13 12h8v3M18 12v3" stroke="#34d399" stroke-width="2.5" stroke-linecap="round"/></svg> <b id="stat-keys">0</b></span>
+      <div class="hud-res">
+        <div class="res res-power" title="Power: how strong your hero is">
+          <svg viewBox="0 0 24 24"><path d="M13.5 1.5L4 13.5h6.5l-1.5 9 9.5-12.5H12l1.5-8.5z" fill="#ffd23f" stroke="#1b1236" stroke-width="2" stroke-linejoin="round"/></svg>
+          <b id="stat-power">0</b>
+        </div>
+        <div class="res res-gold" title="Gold">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#ffc12e" stroke="#1b1236" stroke-width="2"/><circle cx="12" cy="12" r="5.5" fill="none" stroke="#e08a00" stroke-width="2"/></svg>
+          <b id="stat-gold">0</b>
+        </div>
+        <div class="res res-gems" title="Gems">
+          <svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9z" fill="#c77dff" stroke="#1b1236" stroke-width="2" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 6 3-6M12 9v13" stroke="#1b1236" stroke-width="1.4" fill="none" opacity=".45"/></svg>
+          <b id="stat-gems">0</b>
+        </div>
+        <div class="res res-keys" title="Keys: 1 key opens 1 chest">
+          <svg viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="5" fill="#5ee08a" stroke="#1b1236" stroke-width="2"/><circle cx="7.5" cy="12" r="1.8" fill="#1b1236"/><path d="M12.5 10h9v4h-2v3h-3v-3h-4z" fill="#5ee08a" stroke="#1b1236" stroke-width="2" stroke-linejoin="round"/></svg>
+          <b id="stat-keys">0</b>
+        </div>
       </div>
 
-      <div class="hud-actions">
-        <button id="btn-daily" class="btn btn-sm btn-muted">Daily</button>
-        <button id="btn-mute" class="btn btn-sm btn-muted">SFX ON</button>
+      <div class="hud-right">
+        <button id="btn-daily" class="icon-btn" title="Daily gift">
+          <svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="12" rx="2" fill="#ff5d73" stroke="#1b1236" stroke-width="2"/><rect x="2" y="6" width="20" height="5" rx="1.5" fill="#ff8597" stroke="#1b1236" stroke-width="2"/><path d="M12 6v15" stroke="#ffd23f" stroke-width="3"/><path d="M12 6c-2-4-6-4-6-1.5S10 6 12 6zm0 0c2-4 6-4 6-1.5S14 6 12 6z" fill="#ffd23f" stroke="#1b1236" stroke-width="1.6"/></svg>
+          <span class="dot"></span>
+        </button>
+        <button id="btn-mute" class="icon-btn" title="Sound on or off"></button>
       </div>
     </header>
 
-    <section class="arena-wrap">
+    <section class="arena">
       <canvas id="arena-canvas"></canvas>
-      <div class="arena-overlay">
-        <div id="arena-stage" class="stage-badge">Sunlit Ruins · Stage 1-1</div>
-        <div class="arena-right-btns">
-          <button id="btn-challenge-boss" class="btn btn-sm btn-danger" style="display:none">⚔️ Challenge Boss</button>
-          <button id="btn-frenzy" class="btn btn-sm btn-gold">2x FRENZY (Ad)</button>
+      <div class="arena-top">
+        <div class="stage-card">
+          <div id="arena-stage" class="stage-name">Stage 1</div>
+          <div id="stage-dots" class="stage-dots"></div>
         </div>
+        <button id="btn-frenzy" class="btn btn-yellow btn-sm">2x Speed</button>
       </div>
+      <button id="btn-challenge-boss" class="btn btn-red boss-btn" style="display:none">Fight the Boss!</button>
+      <div id="toast" class="toast"></div>
     </section>
 
-    <section class="bottom-deck">
-      <div class="deck-bar">
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="vault">Vault & Gear</button>
-          <button class="tab-btn" data-tab="talents">Talents</button>
-          <button class="tab-btn" data-tab="spirits">Spirits</button>
-          <button id="tab-quests" class="tab-btn" data-tab="quests">Quests</button>
-        </div>
-        <div id="stats-strip" class="stats-strip"></div>
-      </div>
-
-      <div id="vault-pane" class="vault-pane">
-        <div id="gear-grid" class="gear-grid"></div>
-
-        <div class="chest-center">
-          <button id="btn-open-chest" class="chest-open-btn">
-            <div id="chest-art"></div>
-            <div class="chest-btn-label">OPEN CHEST</div>
-            <div id="chest-key-badge" class="chest-key-badge">32 Keys</div>
-          </button>
-          <div class="auto-row">
-            <button id="btn-auto-open" class="btn btn-sm btn-muted">AUTO OPEN</button>
-            <select id="auto-rarity-select" class="auto-select" title="Auto-open stops on upgrade of this rarity or higher">
-              <option value="1">Stop: Uncommon+</option>
-              <option value="2" selected>Stop: Rare+</option>
-              <option value="3">Stop: Epic+</option>
-              <option value="4">Stop: Legendary+</option>
-            </select>
+    <section class="deck">
+      <div class="deck-body">
+        <div id="vault-pane" class="pane-chest">
+          <div class="col col-hero">
+            <div class="col-title">Your gear</div>
+            <div id="gear-grid" class="gear-grid"></div>
+            <div id="stats-strip" class="hero-stats"></div>
           </div>
-          <div id="vault-upgrade-box" class="vault-upgrade-box"></div>
+
+          <div class="col col-chest">
+            <button id="btn-open-chest" class="chest-btn">
+              <div id="chest-art" class="chest-art"></div>
+              <div class="chest-label">OPEN</div>
+              <div id="chest-key-badge" class="chest-cost"></div>
+            </button>
+            <div class="chest-tools">
+              <button id="btn-auto-open" class="btn btn-blue btn-sm auto-btn">Auto</button>
+              <div id="vault-upgrade-box" class="upgrade-box"></div>
+            </div>
+          </div>
+
+          <div class="col col-item">
+            <div id="compare-card" class="item-card"></div>
+            <div id="key-refill-bar" class="key-bar"></div>
+          </div>
         </div>
 
-        <div class="right-col">
-          <div id="compare-card" class="compare-card empty"></div>
-          <div id="key-refill-bar" class="key-refill-bar"></div>
-        </div>
+        <div id="subtab-content" class="subtab" style="display:none"></div>
       </div>
 
-      <div id="subtab-content" class="subtab-content" style="display:none"></div>
+      <nav class="tabs">
+        <button class="tab-btn active" data-tab="vault">
+          <svg viewBox="0 0 32 32"><path d="M4 14h24v14H4z" fill="#c4662a" stroke="#1b1236" stroke-width="2.4"/><path d="M4 14c0-6 5-10 12-10s12 4 12 10z" fill="#e8893a" stroke="#1b1236" stroke-width="2.4"/><rect x="13" y="12" width="6" height="7" rx="1.5" fill="#ffd23f" stroke="#1b1236" stroke-width="2"/></svg>
+          <span>Chest</span>
+        </button>
+        <button class="tab-btn" data-tab="talents">
+          <svg viewBox="0 0 32 32"><path d="M16 3l11 12h-6v13H11V15H5z" fill="#5ee08a" stroke="#1b1236" stroke-width="2.4" stroke-linejoin="round"/></svg>
+          <span>Upgrades</span>
+        </button>
+        <button class="tab-btn" data-tab="spirits">
+          <svg viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="7" ry="6" fill="#ffb347" stroke="#1b1236" stroke-width="2.4"/><circle cx="7" cy="13" r="3.4" fill="#ffb347" stroke="#1b1236" stroke-width="2.2"/><circle cx="12.5" cy="7.5" r="3.4" fill="#ffb347" stroke="#1b1236" stroke-width="2.2"/><circle cx="19.5" cy="7.5" r="3.4" fill="#ffb347" stroke="#1b1236" stroke-width="2.2"/><circle cx="25" cy="13" r="3.4" fill="#ffb347" stroke="#1b1236" stroke-width="2.2"/></svg>
+          <span>Pets</span>
+        </button>
+        <button id="tab-quests" class="tab-btn" data-tab="quests">
+          <svg viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3" fill="#f4e3c1" stroke="#1b1236" stroke-width="2.4"/><path d="M10 11l2.5 2.5L17 9M10 19l2.5 2.5L17 17" stroke="#2fae5b" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 12h3M19 20h3" stroke="#1b1236" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span>Quests</span>
+        </button>
+      </nav>
     </section>
   </div>
 
   <div id="modal-backdrop" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="modal-title">Modal</h3>
-        <button id="modal-close-x" class="modal-x">✕</button>
+        <h3 id="modal-title">Title</h3>
+        <button id="modal-close-x" class="modal-x" title="Close">
+          <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+        </button>
       </div>
       <div id="modal-body"></div>
     </div>
   </div>
-
-  <div id="toast" class="toast"></div>
 
   <script type="module" src="js/main.js"></script>
 </body>

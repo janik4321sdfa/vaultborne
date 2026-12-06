@@ -310,7 +310,7 @@ export class ArenaRenderer {
       const a = Math.min(1, (f.life / f.maxLife) * 1.6);
       ctx.globalAlpha = Math.max(0, a);
       const fs = Math.round(f.size * scale);
-      ctx.font = `900 ${fs}px "Segoe UI", system-ui, sans-serif`;
+      ctx.font = `900 ${fs}px "Fredoka", system-ui, sans-serif`;
       ctx.lineWidth = 4;
       ctx.strokeStyle = 'rgba(4, 7, 15, 0.92)';
       ctx.strokeText(f.text, f.x * W, f.y * H);
@@ -929,7 +929,7 @@ export class ArenaRenderer {
     const barY = y - (isBoss ? 148 : 104) * scale;
     ctx.save();
     ctx.textAlign = 'center';
-    ctx.font = `900 ${Math.round((isBoss ? 14 : 12) * scale)}px "Segoe UI", system-ui, sans-serif`;
+    ctx.font = `900 ${Math.round((isBoss ? 14 : 12) * scale)}px "Fredoka", system-ui, sans-serif`;
     ctx.lineWidth = 3.5;
     ctx.strokeStyle = 'rgba(4,7,15,0.9)';
     ctx.strokeText(e.name, x, barY - 7 * scale);
@@ -960,7 +960,7 @@ export class ArenaRenderer {
     ctx.stroke();
 
     if (label) {
-      ctx.font = `800 ${Math.max(9, Math.round(h * 0.92))}px "Segoe UI", system-ui, sans-serif`;
+      ctx.font = `800 ${Math.max(9, Math.round(h * 0.92))}px "Fredoka", system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.lineWidth = 2.5;
       ctx.strokeStyle = 'rgba(0,0,0,0.85)';

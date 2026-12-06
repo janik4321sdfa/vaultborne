@@ -140,10 +140,10 @@ export const DAILY_REWARDS = [
 ];
 
 export const QUESTS = [
-  { id: 'q_chests',  title: 'Open Vault Chests',  stat: 'chestsOpened', targets: [5, 20, 50, 120, 300, 700, 1500], rewardKeys: 12, rewardGems: 15 },
-  { id: 'q_kills',   title: 'Slay Monsters',      stat: 'monstersSlain', targets: [10, 35, 80, 180, 400, 900, 2000], rewardKeys: 10, rewardGems: 15 },
-  { id: 'q_stages',  title: 'Conquer Stages',     stat: 'maxStage',     targets: [3, 6, 11, 16, 21, 31, 50],       rewardKeys: 20, rewardGems: 30 },
-  { id: 'q_vault',   title: 'Upgrade the Vault',  stat: 'vaultLevel',   targets: [2, 3, 4, 5, 7, 9, 12],           rewardKeys: 18, rewardGems: 25 },
+  { id: 'q_chests',  title: 'Open chests',  stat: 'chestsOpened', targets: [5, 20, 50, 120, 300, 700, 1500], rewardKeys: 12, rewardGems: 15 },
+  { id: 'q_kills',   title: 'Beat monsters',      stat: 'monstersSlain', targets: [10, 35, 80, 180, 400, 900, 2000], rewardKeys: 10, rewardGems: 15 },
+  { id: 'q_stages',  title: 'Reach stage',     stat: 'maxStage',     targets: [3, 6, 11, 16, 21, 31, 50],       rewardKeys: 20, rewardGems: 30 },
+  { id: 'q_vault',   title: 'Chest level',  stat: 'vaultLevel',   targets: [2, 3, 4, 5, 7, 9, 12],           rewardKeys: 18, rewardGems: 25 },
 ];
 
 export function fmtNum(n) {
