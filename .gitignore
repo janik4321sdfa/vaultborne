@@ -7,3 +7,5 @@ build_playgama/
 build_standalone/
 dist/
 __pycache__/
+
+media/check_*.png
