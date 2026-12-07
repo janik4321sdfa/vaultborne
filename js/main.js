@@ -671,6 +671,10 @@ async function boot() {
   window.__VB = { game, sdk, renderer, refreshUI };
   sdk.sendGameReady?.();
 
+  // Idle game: the hero fights right away, so gameplay starts at load.
+  gameplayActive = true;
+  sdk.gameplayStart();
+
   let last = performance.now();
   let uiAccum = 0;
 
